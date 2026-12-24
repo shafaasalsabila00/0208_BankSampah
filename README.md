@@ -14,3 +14,19 @@ Berikut adalah linimasa pengembangan proyek **BankSampah** berdasarkan tahapan p
 - **Finalisasi Dokumentasi SRS:** Penyesuaian struktur dokumen ke templat standar SRS serta kelengkapan daftar pustaka dan versi komponen perangkat lunak.
 
 <img width="959" height="539" alt="Screenshot 2026-11-24 232146" src="https://github.com/user-attachments/assets/e72ee41a-9efa-4de1-85c4-4d1f692a0372" />
+
+
+### 📅 Minggu 7 (21 – 27 Desember 2026)
+- **Inisialisasi Aplikasi Android:** Project Jetpack Compose berhasil dijalankan di emulator (API 30).
+- **Konfigurasi SDK:** `minSdk` diubah menjadi 26 sesuai SRS.
+
+## Status Fitur Android
+
+| Fitur | Status |
+| --- | --- |
+| Autentikasi & Sesi (JWT) | Belum dikerjakan |
+| Kelola Jenis Sampah | Belum dikerjakan |
+| Kelola Setoran & Foto Bukti | Belum dikerjakan |
+| Kelola Hadiah | Belum dikerjakan |
+| Penukaran Poin | Belum dikerjakan |
+| Kelola Data Warga | Belum dikerjakan |
