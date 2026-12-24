@@ -19,14 +19,24 @@ Berikut adalah linimasa pengembangan proyek **BankSampah** berdasarkan tahapan p
 ### 📅 Minggu 7 (21 – 27 Desember 2026)
 - **Inisialisasi Aplikasi Android:** Project Jetpack Compose berhasil dijalankan di emulator (API 30).
 - **Konfigurasi SDK:** `minSdk` diubah menjadi 26 sesuai SRS.
+- **Jaringan:** Izin internet, konfigurasi `http://10.0.2.2`, dan Retrofit terpasang.
+- **Autentikasi:** Login petugas dan warga terhubung ke backend (MVVM), token sesi disimpan di perangkat.
 
 ## Status Fitur Android
 
 | Fitur | Status |
 | --- | --- |
-| Autentikasi & Sesi (JWT) | Belum dikerjakan |
+| Autentikasi & Sesi (JWT) | Sedang dikerjakan (login selesai) |
 | Kelola Jenis Sampah | Belum dikerjakan |
 | Kelola Setoran & Foto Bukti | Belum dikerjakan |
 | Kelola Hadiah | Belum dikerjakan |
 | Penukaran Poin | Belum dikerjakan |
 | Kelola Data Warga | Belum dikerjakan |
+
+
+## Akun Uji (database lokal)
+
+| Peran | Email | Password |
+| --- | --- | --- |
+| Petugas | petugas@banksampah.com | rahasia123 |
+| Warga | warga@banksampah.com | rahasia123 |
