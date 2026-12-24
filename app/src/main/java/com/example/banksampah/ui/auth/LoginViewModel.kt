@@ -1,7 +1,9 @@
 package com.example.banksampah.ui.auth
 
-import androidx.lifecycle.ViewModel
+import android.app.Application
+import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.banksampah.data.local.SessionManager
 import com.example.banksampah.data.model.LoginResponse
 import com.example.banksampah.data.repository.AuthRepository
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -17,9 +19,10 @@ data class LoginUiState(
     val result: LoginResponse? = null
 )
 
-class LoginViewModel : ViewModel() {
+class LoginViewModel(application: Application) : AndroidViewModel(application) {
 
     private val repository = AuthRepository()
+    private val session = SessionManager(application)
 
     private val _uiState = MutableStateFlow(LoginUiState())
     val uiState = _uiState.asStateFlow()
@@ -46,6 +49,7 @@ class LoginViewModel : ViewModel() {
         viewModelScope.launch {
             repository.login(state.email.trim(), state.password)
                 .onSuccess { data ->
+                    session.simpanSesi(data)
                     _uiState.update { it.copy(isLoading = false, result = data) }
                 }
                 .onFailure { error ->
