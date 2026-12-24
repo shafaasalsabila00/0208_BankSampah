@@ -1,0 +1,45 @@
+package com.example.banksampah.ui.navigation
+
+import androidx.compose.runtime.*
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
+import com.example.banksampah.data.local.SessionManager
+import com.example.banksampah.ui.auth.LoginScreen
+import com.example.banksampah.ui.auth.LoginViewModel
+import com.example.banksampah.ui.home.PetugasHomeScreen
+import com.example.banksampah.ui.home.WargaHomeScreen
+
+@Composable
+fun AppNavigation(modifier: Modifier = Modifier) {
+    val navController = rememberNavController()
+    val context = LocalContext.current
+    val session = remember { SessionManager(context) }
+
+    NavHost(navController = navController, startDestination = "login", modifier = modifier) {
+        composable("login") {
+            val loginViewModel: LoginViewModel = viewModel()
+            val state by loginViewModel.uiState.collectAsState()
+
+            LaunchedEffect(state.result) {
+                state.result?.let { data ->
+                    val tujuan = if (data.user.role == "petugas") "petugas_home" else "warga_home"
+                    navController.navigate(tujuan) {
+                        popUpTo("login") { inclusive = true }
+                    }
+                }
+            }
+
+            LoginScreen(viewModel = loginViewModel)
+        }
+        composable("petugas_home") {
+            PetugasHomeScreen(nama = session.nama.orEmpty())
+        }
+        composable("warga_home") {
+            WargaHomeScreen(nama = session.nama.orEmpty())
+        }
+    }
+}
