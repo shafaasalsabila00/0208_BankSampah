@@ -8,6 +8,8 @@ import com.example.banksampah.data.model.RegisterRequest
 import retrofit2.Response
 import retrofit2.http.Body
 import retrofit2.http.POST
+import com.example.banksampah.data.model.RefreshResponse
+import retrofit2.Call
 
 interface AuthApiService {
 
@@ -19,4 +21,7 @@ interface AuthApiService {
 
     @POST("auth/logout")
     suspend fun logout(@Body request: RefreshTokenRequest): Response<MessageResponse>
+
+    @POST("auth/refresh")
+    fun refresh(@Body request: RefreshTokenRequest): Call<RefreshResponse>
 }
