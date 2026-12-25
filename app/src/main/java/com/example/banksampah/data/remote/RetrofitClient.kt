@@ -68,4 +68,8 @@ object RetrofitClient {
     val wargaApi: WargaApiService by lazy {
         privateRetrofit.create(WargaApiService::class.java)
     }
+
+    val setoranApi: SetoranApiService by lazy {
+        privateRetrofit.create(SetoranApiService::class.java)
+    }
 }
