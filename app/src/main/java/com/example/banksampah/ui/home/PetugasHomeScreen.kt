@@ -12,7 +12,8 @@ fun PetugasHomeScreen(
     nama: String,
     modifier: Modifier = Modifier,
     onProfil: () -> Unit = {},
-    onJenisSampah: () -> Unit = {}
+    onJenisSampah: () -> Unit = {},
+    onHadiah: () -> Unit = {}
 ) {
     val menu = listOf("Jenis Sampah", "Setoran", "Hadiah", "Penukaran", "Data Warga")
 
@@ -26,7 +27,12 @@ fun PetugasHomeScreen(
             ElevatedCard(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clickable { if (judul == "Jenis Sampah") onJenisSampah() }
+                    .clickable {
+                        when (judul) {
+                            "Jenis Sampah" -> onJenisSampah()
+                            "Hadiah" -> onHadiah()
+                        }
+                    }
             ) {
                 Text(judul, modifier = Modifier.padding(16.dp))
             }
