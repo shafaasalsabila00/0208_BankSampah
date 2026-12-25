@@ -25,17 +25,18 @@ Berikut adalah linimasa pengembangan proyek **BankSampah** berdasarkan tahapan p
 - **Navigasi per peran:** Beranda petugas dan warga, serta saldo poin warga.
 - **Kelola Jenis Sampah:** Tambah, lihat, ubah, hapus, dan cari untuk petugas.
 - **Kelola Hadiah:** CRUDS untuk petugas, serta katalog dan pencarian untuk warga.
+- **Kelola Data Warga:** Tambah, lihat, ubah, hapus, dan cari beserta saldo poin.
 
 ## Status Fitur Android
 
-| Fitur | Status           |
-| --- |------------------|
-| Autentikasi & Sesi (JWT) | Selesai          |
-| Kelola Jenis Sampah | Selesai          |
+| Fitur | Status |
+| --- |--|
+| Autentikasi & Sesi (JWT) | Selesai |
+| Kelola Jenis Sampah | Selesai |
 | Kelola Setoran & Foto Bukti | Belum dikerjakan |
-| Kelola Hadiah | Selesai          |
+| Kelola Hadiah | Selesai |
 | Penukaran Poin | Belum dikerjakan |
-| Kelola Data Warga | Belum dikerjakan |
+| Kelola Data Warga | Selesai |
 
 
 ## Akun Uji (database lokal)
