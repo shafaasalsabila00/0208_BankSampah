@@ -14,6 +14,7 @@ import com.example.banksampah.ui.home.PetugasHomeScreen
 import com.example.banksampah.ui.home.WargaHomeScreen
 import com.example.banksampah.ui.profile.ProfileScreen
 import com.example.banksampah.ui.auth.RegisterScreen
+import com.example.banksampah.data.local.SesiEvent
 
 @Composable
 fun AppNavigation(modifier: Modifier = Modifier) {
@@ -72,6 +73,14 @@ fun AppNavigation(modifier: Modifier = Modifier) {
                     }
                 }
             )
+        }
+    }
+
+    LaunchedEffect(Unit) {
+        SesiEvent.berakhir.collect {
+            navController.navigate("login") {
+                popUpTo(navController.graph.id) { inclusive = true }
+            }
         }
     }
 }
