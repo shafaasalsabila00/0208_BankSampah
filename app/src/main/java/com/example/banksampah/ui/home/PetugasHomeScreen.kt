@@ -13,7 +13,8 @@ fun PetugasHomeScreen(
     modifier: Modifier = Modifier,
     onProfil: () -> Unit = {},
     onJenisSampah: () -> Unit = {},
-    onHadiah: () -> Unit = {}
+    onHadiah: () -> Unit = {},
+    onDataWarga: () -> Unit = {}
 ) {
     val menu = listOf("Jenis Sampah", "Setoran", "Hadiah", "Penukaran", "Data Warga")
 
@@ -31,6 +32,7 @@ fun PetugasHomeScreen(
                         when (judul) {
                             "Jenis Sampah" -> onJenisSampah()
                             "Hadiah" -> onHadiah()
+                            "Data Warga" -> onDataWarga()
                         }
                     }
             ) {
