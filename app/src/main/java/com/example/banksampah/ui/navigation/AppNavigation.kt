@@ -15,6 +15,7 @@ import com.example.banksampah.ui.home.WargaHomeScreen
 import com.example.banksampah.ui.profile.ProfileScreen
 import com.example.banksampah.ui.auth.RegisterScreen
 import com.example.banksampah.data.local.SesiEvent
+import com.example.banksampah.ui.jenissampah.JenisSampahScreen
 
 @Composable
 fun AppNavigation(modifier: Modifier = Modifier) {
@@ -56,8 +57,12 @@ fun AppNavigation(modifier: Modifier = Modifier) {
         composable("petugas_home") {
             PetugasHomeScreen(
                 nama = session.nama.orEmpty(),
-                onProfil = { navController.navigate("profil") }
+                onProfil = { navController.navigate("profil") },
+                onJenisSampah = { navController.navigate("jenis_sampah") }
             )
+        }
+        composable("jenis_sampah") {
+            JenisSampahScreen()
         }
         composable("warga_home") {
             WargaHomeScreen(
