@@ -23,13 +23,14 @@ Berikut adalah linimasa pengembangan proyek **BankSampah** berdasarkan tahapan p
 - **Autentikasi:** Login petugas dan warga terhubung ke backend (MVVM), token sesi disimpan di perangkat.
 - **Autentikasi selesai:** Register, login, logout, auto refresh token, dan cek sesi.
 - **Navigasi per peran:** Beranda petugas dan warga, serta saldo poin warga.
+- **Kelola Jenis Sampah:** Tambah, lihat, ubah, hapus, dan cari untuk petugas.
 
 ## Status Fitur Android
 
 | Fitur | Status           |
 | --- |------------------|
 | Autentikasi & Sesi (JWT) | Selesai          |
-| Kelola Jenis Sampah | Belum dikerjakan |
+| Kelola Jenis Sampah | Selesai          |
 | Kelola Setoran & Foto Bukti | Belum dikerjakan |
 | Kelola Hadiah | Belum dikerjakan |
 | Penukaran Poin | Belum dikerjakan |
