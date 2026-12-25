@@ -18,7 +18,8 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 @Composable
 fun LoginScreen(
     modifier: Modifier = Modifier,
-    viewModel: LoginViewModel = viewModel()
+    viewModel: LoginViewModel = viewModel(),
+    onRegister: () -> Unit = {}
 ) {
     val state by viewModel.uiState.collectAsState()
 
@@ -65,6 +66,10 @@ fun LoginScreen(
             modifier = Modifier.fillMaxWidth()
         ) {
             Text(if (state.isLoading) "Memproses..." else "Masuk")
+        }
+
+        TextButton(onClick = onRegister) {
+            Text("Belum punya akun? Daftar")
         }
     }
 }
