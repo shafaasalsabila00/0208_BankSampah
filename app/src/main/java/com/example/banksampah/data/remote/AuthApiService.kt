@@ -1,5 +1,6 @@
 package com.example.banksampah.data.remote
 
+import com.example.banksampah.data.model.RefreshTokenRequest
 import com.example.banksampah.data.model.LoginRequest
 import com.example.banksampah.data.model.LoginResponse
 import com.example.banksampah.data.model.MessageResponse
@@ -15,4 +16,7 @@ interface AuthApiService {
 
     @POST("auth/register")
     suspend fun register(@Body request: RegisterRequest): Response<MessageResponse>
+
+    @POST("auth/logout")
+    suspend fun logout(@Body request: RefreshTokenRequest): Response<MessageResponse>
 }
