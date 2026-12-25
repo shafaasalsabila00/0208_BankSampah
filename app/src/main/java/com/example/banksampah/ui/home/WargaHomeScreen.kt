@@ -6,12 +6,14 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.compose.foundation.clickable
 
 @Composable
 fun WargaHomeScreen(
     nama: String,
     modifier: Modifier = Modifier,
     onProfil: () -> Unit = {},
+    onHadiah: () -> Unit = {},
     viewModel: WargaHomeViewModel = viewModel()
 ) {
     val state by viewModel.uiState.collectAsState()
@@ -42,7 +44,11 @@ fun WargaHomeScreen(
         }
 
         menu.forEach { judul ->
-            ElevatedCard(modifier = Modifier.fillMaxWidth()) {
+            ElevatedCard(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clickable { if (judul == "Katalog Hadiah") onHadiah() }
+            ) {
                 Text(judul, modifier = Modifier.padding(16.dp))
             }
         }
