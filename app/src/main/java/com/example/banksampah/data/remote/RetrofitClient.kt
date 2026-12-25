@@ -60,4 +60,8 @@ object RetrofitClient {
     val jenisSampahApi: JenisSampahApiService by lazy {
         privateRetrofit.create(JenisSampahApiService::class.java)
     }
+
+    val hadiahApi: HadiahApiService by lazy {
+        privateRetrofit.create(HadiahApiService::class.java)
+    }
 }
