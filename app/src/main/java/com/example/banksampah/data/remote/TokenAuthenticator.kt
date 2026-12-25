@@ -7,6 +7,7 @@ import okhttp3.Request
 import okhttp3.Response
 import okhttp3.Route
 import java.io.IOException
+import com.example.banksampah.data.local.SesiEvent
 
 class TokenAuthenticator(
     private val session: SessionManager,
@@ -37,7 +38,10 @@ class TokenAuthenticator(
             return ulangi(request, tokenBaru)
         }
 
-        if (hasil.code() == 401) session.hapusSesi()
+        if (hasil.code() == 401) {
+            session.hapusSesi()
+            SesiEvent.berakhir.tryEmit(Unit)
+        }
         return null
     }
 
