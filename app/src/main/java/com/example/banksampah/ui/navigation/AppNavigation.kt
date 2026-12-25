@@ -12,6 +12,7 @@ import com.example.banksampah.ui.auth.LoginScreen
 import com.example.banksampah.ui.auth.LoginViewModel
 import com.example.banksampah.ui.home.PetugasHomeScreen
 import com.example.banksampah.ui.home.WargaHomeScreen
+import com.example.banksampah.ui.profile.ProfileScreen
 
 @Composable
 fun AppNavigation(modifier: Modifier = Modifier) {
@@ -44,10 +45,25 @@ fun AppNavigation(modifier: Modifier = Modifier) {
             LoginScreen(viewModel = loginViewModel)
         }
         composable("petugas_home") {
-            PetugasHomeScreen(nama = session.nama.orEmpty())
+            PetugasHomeScreen(
+                nama = session.nama.orEmpty(),
+                onProfil = { navController.navigate("profil") }
+            )
         }
         composable("warga_home") {
-            WargaHomeScreen(nama = session.nama.orEmpty())
+            WargaHomeScreen(
+                nama = session.nama.orEmpty(),
+                onProfil = { navController.navigate("profil") }
+            )
+        }
+        composable("profil") {
+            ProfileScreen(
+                onLoggedOut = {
+                    navController.navigate("login") {
+                        popUpTo(navController.graph.id) { inclusive = true }
+                    }
+                }
+            )
         }
     }
 }
