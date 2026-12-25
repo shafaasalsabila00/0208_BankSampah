@@ -10,6 +10,7 @@ import com.google.gson.Gson
 import retrofit2.Response
 import java.io.IOException
 import kotlin.coroutines.cancellation.CancellationException
+import com.example.banksampah.data.model.RefreshTokenRequest
 
 class AuthRepository(
     private val api: AuthApiService = RetrofitClient.authApi
@@ -20,6 +21,9 @@ class AuthRepository(
 
     suspend fun register(nama: String, email: String, password: String): Result<MessageResponse> =
         kirim { api.register(RegisterRequest(nama, email, password)) }
+
+    suspend fun logout(refreshToken: String): Result<MessageResponse> =
+        kirim { api.logout(RefreshTokenRequest(refreshToken)) }
 
     private suspend fun <T> kirim(request: suspend () -> Response<T>): Result<T> {
         return try {
