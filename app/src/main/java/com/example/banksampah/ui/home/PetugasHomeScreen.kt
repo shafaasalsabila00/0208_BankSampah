@@ -7,7 +7,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 
 @Composable
-fun PetugasHomeScreen(nama: String, modifier: Modifier = Modifier) {
+fun PetugasHomeScreen(nama: String, modifier: Modifier = Modifier, onProfil: () -> Unit = {}) {
     val menu = listOf("Jenis Sampah", "Setoran", "Hadiah", "Penukaran", "Data Warga")
 
     Column(
@@ -20,6 +20,10 @@ fun PetugasHomeScreen(nama: String, modifier: Modifier = Modifier) {
             ElevatedCard(modifier = Modifier.fillMaxWidth()) {
                 Text(judul, modifier = Modifier.padding(16.dp))
             }
+        }
+
+        OutlinedButton(onClick = onProfil, modifier = Modifier.fillMaxWidth()) {
+            Text("Profil")
         }
     }
 }
