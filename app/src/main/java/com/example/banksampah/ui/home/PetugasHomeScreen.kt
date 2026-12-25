@@ -1,5 +1,6 @@
 package com.example.banksampah.ui.home
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
@@ -7,7 +8,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 
 @Composable
-fun PetugasHomeScreen(nama: String, modifier: Modifier = Modifier, onProfil: () -> Unit = {}) {
+fun PetugasHomeScreen(
+    nama: String,
+    modifier: Modifier = Modifier,
+    onProfil: () -> Unit = {},
+    onJenisSampah: () -> Unit = {}
+) {
     val menu = listOf("Jenis Sampah", "Setoran", "Hadiah", "Penukaran", "Data Warga")
 
     Column(
@@ -17,11 +23,14 @@ fun PetugasHomeScreen(nama: String, modifier: Modifier = Modifier, onProfil: () 
         Text("Beranda Petugas", style = MaterialTheme.typography.headlineMedium)
         Text("Halo, $nama")
         menu.forEach { judul ->
-            ElevatedCard(modifier = Modifier.fillMaxWidth()) {
+            ElevatedCard(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clickable { if (judul == "Jenis Sampah") onJenisSampah() }
+            ) {
                 Text(judul, modifier = Modifier.padding(16.dp))
             }
         }
-
         OutlinedButton(onClick = onProfil, modifier = Modifier.fillMaxWidth()) {
             Text("Profil")
         }
