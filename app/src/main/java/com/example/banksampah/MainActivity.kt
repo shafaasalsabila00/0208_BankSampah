@@ -10,10 +10,12 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.ui.Modifier
 import com.example.banksampah.ui.navigation.AppNavigation
 import com.example.banksampah.ui.theme.BankSampahTheme
+import com.example.banksampah.data.remote.RetrofitClient
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        RetrofitClient.init(applicationContext)
         enableEdgeToEdge()
         setContent {
             BankSampahTheme {
