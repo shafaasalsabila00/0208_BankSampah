@@ -21,12 +21,14 @@ Berikut adalah linimasa pengembangan proyek **BankSampah** berdasarkan tahapan p
 - **Konfigurasi SDK:** `minSdk` diubah menjadi 26 sesuai SRS.
 - **Jaringan:** Izin internet, konfigurasi `http://10.0.2.2`, dan Retrofit terpasang.
 - **Autentikasi:** Login petugas dan warga terhubung ke backend (MVVM), token sesi disimpan di perangkat.
+- **Autentikasi selesai:** Register, login, logout, auto refresh token, dan cek sesi.
+- **Navigasi per peran:** Beranda petugas dan warga, serta saldo poin warga.
 
 ## Status Fitur Android
 
-| Fitur | Status |
-| --- | --- |
-| Autentikasi & Sesi (JWT) | Sedang dikerjakan (login selesai) |
+| Fitur | Status           |
+| --- |------------------|
+| Autentikasi & Sesi (JWT) | Selesai          |
 | Kelola Jenis Sampah | Belum dikerjakan |
 | Kelola Setoran & Foto Bukti | Belum dikerjakan |
 | Kelola Hadiah | Belum dikerjakan |
