@@ -19,7 +19,15 @@ fun AppNavigation(modifier: Modifier = Modifier) {
     val context = LocalContext.current
     val session = remember { SessionManager(context) }
 
-    NavHost(navController = navController, startDestination = "login", modifier = modifier) {
+    val startDestination = remember {
+        when {
+            session.refreshToken == null -> "login"
+            session.role == "petugas" -> "petugas_home"
+            else -> "warga_home"
+        }
+    }
+
+    NavHost(navController = navController, startDestination = startDestination, modifier = modifier) {
         composable("login") {
             val loginViewModel: LoginViewModel = viewModel()
             val state by loginViewModel.uiState.collectAsState()
