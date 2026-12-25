@@ -52,4 +52,8 @@ object RetrofitClient {
             .client(client)
             .build()
     }
+
+    val profilApi: ProfilApiService by lazy {
+        privateRetrofit.create(ProfilApiService::class.java)
+    }
 }
