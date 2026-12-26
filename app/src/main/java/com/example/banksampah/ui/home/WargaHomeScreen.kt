@@ -15,6 +15,7 @@ fun WargaHomeScreen(
     onProfil: () -> Unit = {},
     onSetoran: () -> Unit = {},
     onHadiah: () -> Unit = {},
+    onPenukaran: () -> Unit = {},
     viewModel: WargaHomeViewModel = viewModel()
 ) {
     val state by viewModel.uiState.collectAsState()
@@ -52,6 +53,7 @@ fun WargaHomeScreen(
                         when (judul) {
                             "Setoran Saya" -> onSetoran()
                             "Katalog Hadiah" -> onHadiah()
+                            "Riwayat Penukaran" -> onPenukaran()
                         }
                     }
             ) {
