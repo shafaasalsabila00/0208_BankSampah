@@ -55,6 +55,12 @@ fun SetoranScreen(
                 modifier = Modifier.fillMaxWidth()
             )
 
+            if (isPetugas) {
+                Button(onClick = viewModel::bukaTambah, modifier = Modifier.fillMaxWidth()) {
+                    Text("Tambah Setoran")
+                }
+            }
+
             if (state.isLoading) LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
 
             state.errorMessage?.let {
@@ -81,5 +87,9 @@ fun SetoranScreen(
         }
 
         SnackbarHost(snackbar, modifier = Modifier.align(Alignment.BottomCenter))
+
+        state.form?.let { form ->
+            SetoranFormDialog(form = form, state = state, viewModel = viewModel)
+        }
     }
 }
