@@ -1,5 +1,7 @@
 package com.example.banksampah.ui.setoran
 
+import android.content.ActivityNotFoundException
+import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.*
@@ -12,10 +14,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import androidx.core.content.FileProvider
 import com.example.banksampah.data.local.FotoStorage
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import java.io.File
 
 @Composable
 fun SetoranFormDialog(
@@ -27,16 +31,35 @@ fun SetoranFormDialog(
     val scope = rememberCoroutineScope()
     var fotoGagal by remember { mutableStateOf(false) }
 
+    // Salin foto (dari galeri atau kamera) ke penyimpanan aplikasi
+    fun simpanFoto(uri: Uri) {
+        scope.launch {
+            val path = withContext(Dispatchers.IO) { FotoStorage.simpan(context, uri) }
+            fotoGagal = path == null
+            if (path != null) viewModel.pasangFoto(path)
+        }
+    }
+
+    // File sementara tempat aplikasi kamera menaruh hasil jepretan
+    val uriKamera = remember {
+        val folder = File(context.cacheDir, "kamera").apply { mkdirs() }
+        FileProvider.getUriForFile(
+            context,
+            "${context.packageName}.fileprovider",
+            File(folder, "foto.jpg")
+        )
+    }
+
     val pilihGaleri = rememberLauncherForActivityResult(
         ActivityResultContracts.GetContent()
     ) { uri ->
-        if (uri != null) {
-            scope.launch {
-                val path = withContext(Dispatchers.IO) { FotoStorage.simpan(context, uri) }
-                fotoGagal = path == null
-                if (path != null) viewModel.pasangFoto(path)
-            }
-        }
+        if (uri != null) simpanFoto(uri)
+    }
+
+    val ambilKamera = rememberLauncherForActivityResult(
+        ActivityResultContracts.TakePicture()
+    ) { berhasil ->
+        if (berhasil) simpanFoto(uriKamera)
     }
 
     val tutup = {
@@ -86,13 +109,25 @@ fun SetoranFormDialog(
                 )
                 form.fotoPath?.let { FotoPreview(it) }
                 OutlinedButton(
+                    onClick = {
+                        try {
+                            ambilKamera.launch(uriKamera)
+                        } catch (e: ActivityNotFoundException) {
+                            fotoGagal = true
+                        }
+                    },
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Text("Ambil foto dari kamera")
+                }
+                OutlinedButton(
                     onClick = { pilihGaleri.launch("image/*") },
                     modifier = Modifier.fillMaxWidth()
                 ) {
-                    Text(if (form.fotoPath == null) "Pilih foto dari galeri" else "Ganti foto")
+                    Text("Pilih foto dari galeri")
                 }
                 if (fotoGagal) {
-                    Text("Foto gagal disimpan.", color = MaterialTheme.colorScheme.error)
+                    Text("Foto gagal diambil.", color = MaterialTheme.colorScheme.error)
                 }
                 state.pesan?.let { Text(it, color = MaterialTheme.colorScheme.error) }
             }
