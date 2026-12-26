@@ -13,6 +13,7 @@ fun WargaHomeScreen(
     nama: String,
     modifier: Modifier = Modifier,
     onProfil: () -> Unit = {},
+    onSetoran: () -> Unit = {},
     onHadiah: () -> Unit = {},
     viewModel: WargaHomeViewModel = viewModel()
 ) {
@@ -47,7 +48,12 @@ fun WargaHomeScreen(
             ElevatedCard(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clickable { if (judul == "Katalog Hadiah") onHadiah() }
+                    .clickable {
+                        when (judul) {
+                            "Setoran Saya" -> onSetoran()
+                            "Katalog Hadiah" -> onHadiah()
+                        }
+                    }
             ) {
                 Text(judul, modifier = Modifier.padding(16.dp))
             }
