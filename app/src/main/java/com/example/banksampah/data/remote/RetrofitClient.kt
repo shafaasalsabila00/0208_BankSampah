@@ -72,4 +72,8 @@ object RetrofitClient {
     val setoranApi: SetoranApiService by lazy {
         privateRetrofit.create(SetoranApiService::class.java)
     }
+
+    val penukaranApi: PenukaranApiService by lazy {
+        privateRetrofit.create(PenukaranApiService::class.java)
+    }
 }
