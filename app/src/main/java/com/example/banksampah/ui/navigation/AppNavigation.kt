@@ -17,6 +17,7 @@ import com.example.banksampah.ui.home.PetugasHomeScreen
 import com.example.banksampah.ui.home.WargaHomeScreen
 import com.example.banksampah.ui.jenissampah.JenisSampahScreen
 import com.example.banksampah.ui.profile.ProfileScreen
+import com.example.banksampah.ui.setoran.SetoranScreen
 import com.example.banksampah.ui.warga.DataWargaScreen
 
 @Composable
@@ -60,12 +61,16 @@ fun AppNavigation(modifier: Modifier = Modifier) {
                 nama = session.nama.orEmpty(),
                 onProfil = { navController.navigate("profil") },
                 onJenisSampah = { navController.navigate("jenis_sampah") },
+                onSetoran = { navController.navigate("setoran") },
                 onHadiah = { navController.navigate("hadiah") },
                 onDataWarga = { navController.navigate("data_warga") }
             )
         }
         composable("jenis_sampah") {
             JenisSampahScreen()
+        }
+        composable("setoran") {
+            SetoranScreen(isPetugas = session.role == "petugas")
         }
         composable("hadiah") {
             HadiahScreen(isPetugas = session.role == "petugas")
@@ -77,6 +82,7 @@ fun AppNavigation(modifier: Modifier = Modifier) {
             WargaHomeScreen(
                 nama = session.nama.orEmpty(),
                 onProfil = { navController.navigate("profil") },
+                onSetoran = { navController.navigate("setoran") },
                 onHadiah = { navController.navigate("hadiah") }
             )
         }
