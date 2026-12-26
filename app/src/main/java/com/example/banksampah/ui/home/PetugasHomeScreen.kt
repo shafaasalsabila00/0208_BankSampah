@@ -15,7 +15,8 @@ fun PetugasHomeScreen(
     onJenisSampah: () -> Unit = {},
     onSetoran: () -> Unit = {},
     onHadiah: () -> Unit = {},
-    onDataWarga: () -> Unit = {}
+    onDataWarga: () -> Unit = {},
+    onPenukaran: () -> Unit = {}
 ) {
     val menu = listOf("Jenis Sampah", "Setoran", "Hadiah", "Penukaran", "Data Warga")
 
@@ -34,6 +35,7 @@ fun PetugasHomeScreen(
                             "Jenis Sampah" -> onJenisSampah()
                             "Setoran" -> onSetoran()
                             "Hadiah" -> onHadiah()
+                            "Penukaran" -> onPenukaran()
                             "Data Warga" -> onDataWarga()
                         }
                     }
