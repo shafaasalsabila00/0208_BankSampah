@@ -39,13 +39,16 @@ fun SetoranScreen(
                 style = MaterialTheme.typography.headlineMedium
             )
 
-            OutlinedTextField(
-                value = state.search,
-                onValueChange = viewModel::onSearchChange,
-                label = { Text("Cari nama warga") },
-                singleLine = true,
-                modifier = Modifier.fillMaxWidth()
-            )
+            // Cari nama hanya untuk petugas
+            if (isPetugas) {
+                OutlinedTextField(
+                    value = state.search,
+                    onValueChange = viewModel::onSearchChange,
+                    label = { Text("Cari nama warga") },
+                    singleLine = true,
+                    modifier = Modifier.fillMaxWidth()
+                )
+            }
 
             OutlinedTextField(
                 value = state.tanggal,
@@ -87,9 +90,9 @@ fun SetoranScreen(
         }
 
         SnackbarHost(snackbar, modifier = Modifier.align(Alignment.BottomCenter))
+    }
 
-        state.form?.let { form ->
-            SetoranFormDialog(form = form, state = state, viewModel = viewModel)
-        }
+    state.form?.let { form ->
+        SetoranFormDialog(form = form, state = state, viewModel = viewModel)
     }
 }
