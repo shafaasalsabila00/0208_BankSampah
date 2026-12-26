@@ -13,6 +13,7 @@ fun PetugasHomeScreen(
     modifier: Modifier = Modifier,
     onProfil: () -> Unit = {},
     onJenisSampah: () -> Unit = {},
+    onSetoran: () -> Unit = {},
     onHadiah: () -> Unit = {},
     onDataWarga: () -> Unit = {}
 ) {
@@ -31,6 +32,7 @@ fun PetugasHomeScreen(
                     .clickable {
                         when (judul) {
                             "Jenis Sampah" -> onJenisSampah()
+                            "Setoran" -> onSetoran()
                             "Hadiah" -> onHadiah()
                             "Data Warga" -> onDataWarga()
                         }
