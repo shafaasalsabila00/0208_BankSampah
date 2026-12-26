@@ -26,17 +26,22 @@ Berikut adalah linimasa pengembangan proyek **BankSampah** berdasarkan tahapan p
 - **Kelola Jenis Sampah:** Tambah, lihat, ubah, hapus, dan cari untuk petugas.
 - **Kelola Hadiah:** CRUDS untuk petugas, serta katalog dan pencarian untuk warga.
 - **Kelola Data Warga:** Tambah, lihat, ubah, hapus, dan cari beserta saldo poin.
+- **Kelola Setoran:** Tambah, lihat, ubah, hapus, dan cari, dengan menu untuk kedua peran.
+- **Foto Bukti:** Pilih dari galeri atau kamera, disimpan di penyimpanan lokal, serta preview di form dan daftar.
+- **Penukaran Poin (awal):** Model data, service API, dan pendaftaran di Retrofit.
+
+
 
 ## Status Fitur Android
 
-| Fitur | Status |
-| --- |--|
-| Autentikasi & Sesi (JWT) | Selesai |
-| Kelola Jenis Sampah | Selesai |
-| Kelola Setoran & Foto Bukti | Belum dikerjakan |
-| Kelola Hadiah | Selesai |
-| Penukaran Poin | Belum dikerjakan |
-| Kelola Data Warga | Selesai |
+| Fitur | Status                           |
+| --- |----------------------------------|
+| Autentikasi & Sesi (JWT) | Selesai                          |
+| Kelola Jenis Sampah | Selesai                          |
+| Kelola Setoran & Foto Bukti | Selesai dibuat, tes ubah & hapus |
+| Kelola Hadiah | Selesai                          |
+| Penukaran Poin | Sedangkan dikerjakan             |
+| Kelola Data Warga | Selesai                          |
 
 
 ## Akun Uji (database lokal)
