@@ -83,6 +83,16 @@ fun SetoranScreen(
                             Text("${item.namaJenisSampah} • ${item.beratKg} kg")
                             Text("+${item.poinDidapat} poin")
                             Text(item.tanggal, style = MaterialTheme.typography.bodySmall)
+                            item.fotoBukti?.let {
+                                Spacer(modifier = Modifier.height(8.dp))
+                                FotoPreview(it)
+                            }
+                            if (isPetugas) {
+                                Row {
+                                    TextButton(onClick = { viewModel.bukaUbah(item) }) { Text("Ubah") }
+                                    TextButton(onClick = { viewModel.mintaHapus(item) }) { Text("Hapus") }
+                                }
+                            }
                         }
                     }
                 }
@@ -94,5 +104,15 @@ fun SetoranScreen(
 
     state.form?.let { form ->
         SetoranFormDialog(form = form, state = state, viewModel = viewModel)
+    }
+
+    state.targetHapus?.let { item ->
+        AlertDialog(
+            onDismissRequest = viewModel::batalHapus,
+            title = { Text("Hapus Setoran") },
+            text = { Text("Yakin ingin menghapus setoran ${item.namaWarga} tanggal ${item.tanggal}?") },
+            confirmButton = { TextButton(onClick = viewModel::hapus) { Text("Hapus") } },
+            dismissButton = { TextButton(onClick = viewModel::batalHapus) { Text("Batal") } }
+        )
     }
 }
