@@ -3,15 +3,33 @@ package com.example.banksampah.ui.penukaran
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.banksampah.data.model.Hadiah
 import com.example.banksampah.data.model.Penukaran
+import java.text.NumberFormat
+import java.time.LocalDate
+import java.time.format.DateTimeFormatter
+import java.util.Locale
+
+private val indonesia = Locale.forLanguageTag("id-ID")
+
+private fun formatAngka(angka: Number): String =
+    NumberFormat.getNumberInstance(indonesia).format(angka)
+
+private fun formatTanggal(tanggal: String): String =
+    runCatching {
+        LocalDate.parse(tanggal.take(10))
+            .format(DateTimeFormatter.ofPattern("d MMM yyyy", indonesia))
+    }.getOrDefault(tanggal)
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -48,16 +66,19 @@ fun PenukaranScreen(
 
             if (!isPetugas) {
                 Card(
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(24.dp),
                     colors = CardDefaults.cardColors(
-                        containerColor = MaterialTheme.colorScheme.primaryContainer
-                    ),
-                    modifier = Modifier.fillMaxWidth()
+                        containerColor = MaterialTheme.colorScheme.primary,
+                        contentColor = MaterialTheme.colorScheme.onPrimary
+                    )
                 ) {
-                    Column(modifier = Modifier.padding(20.dp)) {
-                        Text("Saldo poin kamu", style = MaterialTheme.typography.labelLarge)
+                    Column(modifier = Modifier.padding(24.dp)) {
+                        Text("♻️ Saldo poin kamu", style = MaterialTheme.typography.titleSmall)
                         Text(
-                            "${state.saldoPoin ?: "-"} poin",
-                            style = MaterialTheme.typography.headlineLarge
+                            state.saldoPoin?.let { formatAngka(it) } ?: "-",
+                            style = MaterialTheme.typography.displaySmall,
+                            fontWeight = FontWeight.Bold
                         )
                     }
                 }
@@ -78,6 +99,7 @@ fun PenukaranScreen(
                     items(state.daftarHadiah, key = { it.id }) { hadiah ->
                         KartuHadiah(
                             hadiah = hadiah,
+                            saldo = state.saldoPoin,
                             aktif = !state.isSaving,
                             onTukar = { viewModel.mintaTukar(hadiah) }
                         )
@@ -91,6 +113,7 @@ fun PenukaranScreen(
                         Text(if (isPetugas) "Cari nama warga atau hadiah" else "Cari nama hadiah")
                     },
                     singleLine = true,
+                    shape = RoundedCornerShape(16.dp),
                     modifier = Modifier.fillMaxWidth()
                 )
 
@@ -130,7 +153,7 @@ fun PenukaranScreen(
         AlertDialog(
             onDismissRequest = viewModel::batalTukar,
             title = { Text("Tukar Poin") },
-            text = { Text("Tukar ${hadiah.poinDibutuhkan} poin dengan ${hadiah.nama}?") },
+            text = { Text("Tukar ${formatAngka(hadiah.poinDibutuhkan)} poin dengan ${hadiah.nama}?") },
             confirmButton = { TextButton(onClick = viewModel::tukar) { Text("Tukar") } },
             dismissButton = { TextButton(onClick = viewModel::batalTukar) { Text("Batal") } }
         )
@@ -160,21 +183,44 @@ fun PenukaranScreen(
 }
 
 @Composable
-private fun KartuHadiah(hadiah: Hadiah, aktif: Boolean, onTukar: () -> Unit) {
+private fun KartuHadiah(hadiah: Hadiah, saldo: Int?, aktif: Boolean, onTukar: () -> Unit) {
+    val adaStok = hadiah.stok > 0
+    val poinCukup = saldo != null && saldo >= hadiah.poinDibutuhkan
+
     ElevatedCard(modifier = Modifier.fillMaxWidth()) {
         Row(
             modifier = Modifier.padding(16.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
+            Surface(
+                color = MaterialTheme.colorScheme.primaryContainer,
+                shape = RoundedCornerShape(16.dp),
+                modifier = Modifier.size(52.dp)
+            ) {
+                Box(contentAlignment = Alignment.Center) { Text("🎁", fontSize = 26.sp) }
+            }
+            Spacer(Modifier.width(12.dp))
             Column(modifier = Modifier.weight(1f)) {
                 Text(hadiah.nama, style = MaterialTheme.typography.titleMedium)
-                Text("${hadiah.poinDibutuhkan} poin", color = MaterialTheme.colorScheme.primary)
                 Text(
-                    if (hadiah.stok > 0) "Stok: ${hadiah.stok}" else "Stok habis",
+                    "${formatAngka(hadiah.poinDibutuhkan)} poin",
+                    color = MaterialTheme.colorScheme.primary,
+                    fontWeight = FontWeight.Bold
+                )
+                Text(
+                    if (adaStok) "Stok: ${hadiah.stok}" else "Stok habis",
                     style = MaterialTheme.typography.bodySmall
                 )
+                if (adaStok && saldo != null && !poinCukup) {
+                    Text(
+                        "Kurang ${formatAngka(hadiah.poinDibutuhkan - saldo)} poin",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.error
+                    )
+                }
             }
-            Button(onClick = onTukar, enabled = aktif) { Text("Tukar") }
+            Spacer(Modifier.width(8.dp))
+            Button(onClick = onTukar, enabled = aktif && adaStok && poinCukup) { Text("Tukar") }
         }
     }
 }
@@ -189,7 +235,10 @@ private fun KartuPenukaran(
     onHapus: () -> Unit
 ) {
     ElevatedCard(modifier = Modifier.fillMaxWidth()) {
-        Column(modifier = Modifier.padding(16.dp)) {
+        Column(
+            modifier = Modifier.padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(4.dp)
+        ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
                     item.namaHadiah,
@@ -199,7 +248,11 @@ private fun KartuPenukaran(
                 LabelStatus(item.status)
             }
             if (isPetugas) Text("Warga: ${item.namaWarga}")
-            Text("${item.poinDipakai} poin  •  ${item.tanggal}")
+            Text(
+                "${formatAngka(item.poinDipakai)} poin, ${formatTanggal(item.tanggal)}",
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
 
             if (isPetugas) {
                 Row(
