@@ -3,12 +3,31 @@ package com.example.banksampah.ui.setoran
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import java.text.NumberFormat
+import java.time.LocalDate
+import java.time.format.DateTimeFormatter
+import java.util.Locale
+
+private val indonesia = Locale.forLanguageTag("id-ID")
+
+private fun formatAngka(angka: Number): String =
+    NumberFormat.getNumberInstance(indonesia).format(angka)
+
+private fun formatTanggal(tanggal: String): String =
+    runCatching {
+        LocalDate.parse(tanggal.take(10))
+            .format(DateTimeFormatter.ofPattern("d MMM yyyy", indonesia))
+    }.getOrDefault(tanggal)
 
 @Composable
 fun SetoranScreen(
@@ -46,6 +65,7 @@ fun SetoranScreen(
                     onValueChange = viewModel::onSearchChange,
                     label = { Text("Cari nama warga") },
                     singleLine = true,
+                    shape = RoundedCornerShape(16.dp),
                     modifier = Modifier.fillMaxWidth()
                 )
             }
@@ -55,12 +75,16 @@ fun SetoranScreen(
                 onValueChange = viewModel::onTanggalChange,
                 label = { Text("Cari tanggal (YYYY-MM-DD)") },
                 singleLine = true,
+                shape = RoundedCornerShape(16.dp),
                 modifier = Modifier.fillMaxWidth()
             )
 
             if (isPetugas) {
-                Button(onClick = viewModel::bukaTambah, modifier = Modifier.fillMaxWidth()) {
-                    Text("Tambah Setoran")
+                Button(
+                    onClick = viewModel::bukaTambah,
+                    modifier = Modifier.fillMaxWidth().height(52.dp)
+                ) {
+                    Text("+ Tambah Setoran")
                 }
             }
 
@@ -75,20 +99,51 @@ fun SetoranScreen(
                 Text("Data tidak ditemukan.")
             }
 
-            LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            LazyColumn(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 items(state.daftar, key = { it.id }) { item ->
-                    ElevatedCard(modifier = Modifier.fillMaxWidth()) {
-                        Column(modifier = Modifier.padding(16.dp)) {
-                            Text(item.namaWarga, style = MaterialTheme.typography.titleMedium)
-                            Text("${item.namaJenisSampah} • ${item.beratKg} kg")
-                            Text("+${item.poinDidapat} poin")
-                            Text(item.tanggal, style = MaterialTheme.typography.bodySmall)
+                    val berat = item.beratKg.toDoubleOrNull()?.let { formatAngka(it) } ?: item.beratKg
+
+                    ElevatedCard(
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(20.dp)
+                    ) {
+                        Column(
+                            modifier = Modifier.padding(16.dp),
+                            verticalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                Column(modifier = Modifier.weight(1f)) {
+                                    Text(
+                                        item.namaJenisSampah,
+                                        style = MaterialTheme.typography.titleMedium,
+                                        fontWeight = FontWeight.Bold
+                                    )
+                                    Text(
+                                        "$berat kg, ${formatTanggal(item.tanggal)}",
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    )
+                                    if (isPetugas) Text("👤 ${item.namaWarga}")
+                                }
+                                Surface(
+                                    shape = CircleShape,
+                                    color = MaterialTheme.colorScheme.primaryContainer
+                                ) {
+                                    Text(
+                                        "+${formatAngka(item.poinDidapat)}",
+                                        style = MaterialTheme.typography.titleSmall,
+                                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
+                                    )
+                                }
+                            }
                             item.fotoBukti?.let {
-                                Spacer(modifier = Modifier.height(8.dp))
-                                FotoPreview(it)
+                                FotoPreview(it, Modifier.clip(RoundedCornerShape(14.dp)))
                             }
                             if (isPetugas) {
-                                Row {
+                                Row(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.End
+                                ) {
                                     TextButton(onClick = { viewModel.bukaUbah(item) }) { Text("Ubah") }
                                     TextButton(onClick = { viewModel.mintaHapus(item) }) { Text("Hapus") }
                                 }
@@ -110,7 +165,7 @@ fun SetoranScreen(
         AlertDialog(
             onDismissRequest = viewModel::batalHapus,
             title = { Text("Hapus Setoran") },
-            text = { Text("Yakin ingin menghapus setoran ${item.namaWarga} tanggal ${item.tanggal}?") },
+            text = { Text("Yakin ingin menghapus setoran ${item.namaWarga} tanggal ${formatTanggal(item.tanggal)}?") },
             confirmButton = { TextButton(onClick = viewModel::hapus) { Text("Hapus") } },
             dismissButton = { TextButton(onClick = viewModel::batalHapus) { Text("Batal") } }
         )
