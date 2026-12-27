@@ -13,6 +13,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.sp
+import java.text.NumberFormat
+import java.util.Locale
 
 @Composable
 fun HadiahScreen(
@@ -71,14 +76,38 @@ fun HadiahScreen(
             LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 items(state.daftar, key = { it.id }) { item ->
                     ElevatedCard(modifier = Modifier.fillMaxWidth()) {
-                        Column(modifier = Modifier.padding(16.dp)) {
-                            Text(item.nama, style = MaterialTheme.typography.titleMedium)
-                            Text("${item.poinDibutuhkan} poin")
-                            Text(if (item.stok > 0) "Stok: ${item.stok}" else "Stok habis")
-                            if (isPetugas) {
-                                Row {
-                                    TextButton(onClick = { viewModel.bukaUbah(item) }) { Text("Ubah") }
-                                    TextButton(onClick = { viewModel.mintaHapus(item) }) { Text("Hapus") }
+                        Row(
+                            modifier = Modifier.padding(16.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Surface(
+                                color = MaterialTheme.colorScheme.primaryContainer,
+                                shape = RoundedCornerShape(16.dp),
+                                modifier = Modifier.size(56.dp)
+                            ) {
+                                Box(contentAlignment = Alignment.Center) {
+                                    Text("🎁", fontSize = 28.sp)
+                                }
+                            }
+                            Spacer(Modifier.width(12.dp))
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text(item.nama, style = MaterialTheme.typography.titleMedium)
+                                Text(
+                                    "${formatPoin(item.poinDibutuhkan)} poin",
+                                    color = MaterialTheme.colorScheme.primary,
+                                    fontWeight = FontWeight.Bold
+                                )
+                                Text(
+                                    if (item.stok > 0) "Stok: ${item.stok}" else "Stok habis",
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = if (item.stok > 0) MaterialTheme.colorScheme.onSurfaceVariant
+                                    else MaterialTheme.colorScheme.error
+                                )
+                                if (isPetugas) {
+                                    Row {
+                                        TextButton(onClick = { viewModel.bukaUbah(item) }) { Text("Ubah") }
+                                        TextButton(onClick = { viewModel.mintaHapus(item) }) { Text("Hapus") }
+                                    }
                                 }
                             }
                         }
@@ -148,3 +177,6 @@ fun HadiahScreen(
         )
     }
 }
+
+private fun formatPoin(angka: Int): String =
+    NumberFormat.getNumberInstance(Locale.forLanguageTag("id-ID")).format(angka)
