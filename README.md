@@ -20,29 +20,28 @@ Berikut adalah linimasa pengembangan proyek **BankSampah** berdasarkan tahapan p
 - **Inisialisasi Aplikasi Android:** Project Jetpack Compose berhasil dijalankan di emulator (API 30).
 - **Konfigurasi SDK:** `minSdk` diubah menjadi 26 sesuai SRS.
 - **Jaringan:** Izin internet, konfigurasi `http://10.0.2.2`, dan Retrofit terpasang.
-- **Autentikasi:** Login petugas dan warga terhubung ke backend (MVVM), token sesi disimpan di perangkat.
-- **Autentikasi selesai:** Register, login, logout, auto refresh token, dan cek sesi.
+- **Autentikasi:** Register, login, logout, simpan token, cek sesi, dan auto refresh token (MVVM).
 - **Navigasi per peran:** Beranda petugas dan warga, serta saldo poin warga.
 - **Kelola Jenis Sampah:** Tambah, lihat, ubah, hapus, dan cari untuk petugas.
 - **Kelola Hadiah:** CRUDS untuk petugas, serta katalog dan pencarian untuk warga.
 - **Kelola Data Warga:** Tambah, lihat, ubah, hapus, dan cari beserta saldo poin.
 - **Kelola Setoran:** Tambah, lihat, ubah, hapus, dan cari, dengan menu untuk kedua peran.
 - **Foto Bukti:** Pilih dari galeri atau kamera, disimpan di penyimpanan lokal, serta preview di form dan daftar.
-- **Penukaran Poin (awal):** Model data, service API, dan pendaftaran di Retrofit.
-
-
+- **Penukaran Poin:** Tukar hadiah, riwayat, pencarian, ubah status, dan hapus catatan.
+- **Beranda dan Profil:** Ringkasan 3 setoran terbaru dan informasi akun.
+- **Tema:** Palet hijau untuk mode terang dan gelap.
+- **Pengujian:** Tes manual peran petugas dan warga, server mati, dan auto refresh token.
 
 ## Status Fitur Android
 
-| Fitur | Status                           |
-| --- |----------------------------------|
-| Autentikasi & Sesi (JWT) | Selesai                          |
-| Kelola Jenis Sampah | Selesai                          |
-| Kelola Setoran & Foto Bukti | Selesai dibuat, tes ubah & hapus |
-| Kelola Hadiah | Selesai                          |
-| Penukaran Poin | Sedangkan dikerjakan             |
-| Kelola Data Warga | Selesai                          |
-
+| Fitur | Status |
+| --- | --- |
+| Autentikasi & Sesi (JWT) | Selesai |
+| Kelola Jenis Sampah | Selesai |
+| Kelola Setoran & Foto Bukti | Selesai |
+| Kelola Hadiah | Selesai |
+| Penukaran Poin | Selesai |
+| Kelola Data Warga | Selesai |
 
 ## Akun Uji (database lokal)
 
