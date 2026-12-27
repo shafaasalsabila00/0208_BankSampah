@@ -80,6 +80,23 @@ npm run dev
 
 7. Buka `http://localhost:3000/api/health` di browser. Jika berhasil, muncul `{"status":"ok","database":"terhubung"}`.
 
+### 2. Aplikasi Android
+
+**Yang perlu dipasang:** Android Studio versi terbaru dan Android SDK API 37. Aplikasi mendukung Android 8.0 (API 26) ke atas dan diuji di emulator Pixel 3a XL API 30.
+
+1. Pastikan backend sudah berjalan (bagian 1).
+2. Unduh kode aplikasi:
+
+```powershell
+git clone https://github.com/shafaasalsabila00/0208_BankSampah.git
+```
+
+3. Buka folder `0208_BankSampah` di Android Studio (**File → Open**), lalu tunggu Gradle Sync selesai. Saat pertama kali, proses ini membutuhkan internet.
+4. Buat atau pilih emulator di **Device Manager**.
+5. Klik **Run**, lalu masuk memakai akun uji di bawah.
+
+**Catatan jaringan:** aplikasi mengakses server di `http://10.0.2.2:3000/api/`. Alamat `10.0.2.2` adalah cara emulator menjangkau komputer tempat server berjalan, sehingga pengaturan ini hanya berlaku untuk emulator. Untuk HP asli, alamat di `RetrofitClient.kt` dan `network_security_config.xml` perlu diganti dengan IP komputer.
+
 ## Akun Uji (database lokal)
 
 | Peran | Email | Password |
@@ -88,3 +105,5 @@ npm run dev
 | Warga | siti@banksampah.com | rahasia123 |
 
 Akun petugas dibuat oleh `seed.sql`. Akun `siti@banksampah.com` tidak termasuk di dalamnya, jadi pada database baru daftarkan dulu lewat menu **Daftar** di aplikasi dengan email dan password di atas.
+
+Warga yang ditambahkan petugas lewat menu Data Warga memakai password awal `Warga123!`.
