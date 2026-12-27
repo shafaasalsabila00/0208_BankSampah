@@ -48,4 +48,4 @@ Berikut adalah linimasa pengembangan proyek **BankSampah** berdasarkan tahapan p
 | Peran | Email | Password |
 | --- | --- | --- |
 | Petugas | petugas@banksampah.com | rahasia123 |
-| Warga | warga@banksampah.com | rahasia123 |
+| Warga | siti@banksampah.com | rahasia123 |
