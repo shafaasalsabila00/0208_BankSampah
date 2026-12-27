@@ -13,6 +13,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.sp
+import java.text.NumberFormat
+import java.util.Locale
 
 @Composable
 fun JenisSampahScreen(
@@ -65,13 +70,35 @@ fun JenisSampahScreen(
             LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 items(state.daftar, key = { it.id }) { item ->
                     ElevatedCard(modifier = Modifier.fillMaxWidth()) {
-                        Column(modifier = Modifier.padding(16.dp)) {
-                            Text(item.nama, style = MaterialTheme.typography.titleMedium)
-                            Text("${item.poinPerKg} poin/kg")
-                            item.deskripsi?.let { Text(it) }
-                            Row {
-                                TextButton(onClick = { viewModel.bukaUbah(item) }) { Text("Ubah") }
-                                TextButton(onClick = { viewModel.mintaHapus(item) }) { Text("Hapus") }
+                        Row(modifier = Modifier.padding(16.dp)) {
+                            Surface(
+                                color = MaterialTheme.colorScheme.primaryContainer,
+                                shape = RoundedCornerShape(16.dp),
+                                modifier = Modifier.size(52.dp)
+                            ) {
+                                Box(contentAlignment = Alignment.Center) {
+                                    Text("♻️", fontSize = 26.sp)
+                                }
+                            }
+                            Spacer(Modifier.width(12.dp))
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text(item.nama, style = MaterialTheme.typography.titleMedium)
+                                Text(
+                                    "${formatPoin(item.poinPerKg)} poin/kg",
+                                    color = MaterialTheme.colorScheme.primary,
+                                    fontWeight = FontWeight.Bold
+                                )
+                                if (!item.deskripsi.isNullOrBlank()) {
+                                    Text(
+                                        item.deskripsi,
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    )
+                                }
+                                Row {
+                                    TextButton(onClick = { viewModel.bukaUbah(item) }) { Text("Ubah") }
+                                    TextButton(onClick = { viewModel.mintaHapus(item) }) { Text("Hapus") }
+                                }
                             }
                         }
                     }
@@ -139,3 +166,6 @@ fun JenisSampahScreen(
         )
     }
 }
+
+private fun formatPoin(angka: Int): String =
+    NumberFormat.getNumberInstance(Locale.forLanguageTag("id-ID")).format(angka)
