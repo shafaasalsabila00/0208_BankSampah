@@ -43,9 +43,48 @@ Berikut adalah linimasa pengembangan proyek **BankSampah** berdasarkan tahapan p
 | Penukaran Poin | Selesai |
 | Kelola Data Warga | Selesai |
 
+## Cara Menjalankan
+
+Aplikasi ini terdiri dari dua bagian: backend (REST API dan database MySQL) dan aplikasi Android. Jalankan backend lebih dulu.
+
+### 1. Backend dan Database
+
+**Yang perlu dipasang:** Git, Node.js (v20 atau lebih baru), dan XAMPP (MySQL).
+
+1. Unduh kode backend dan pasang dependensinya:
+
+```powershell
+git clone https://github.com/shafaasalsabila00/0208_API_BankSampah.git
+cd 0208_API_BankSampah
+npm install
+```
+
+2. Salin file contoh konfigurasi:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+3. Buka `.env`, lalu isi `JWT_ACCESS_SECRET` dan `JWT_REFRESH_SECRET` dengan dua teks acak yang panjang dan berbeda. Sesuaikan `DB_USER` dan `DB_PASSWORD` jika pengaturan MySQL berbeda dari bawaan XAMPP.
+4. Nyalakan **MySQL** (dan **Apache** untuk phpMyAdmin) di XAMPP Control Panel.
+5. Buka `http://localhost/phpmyadmin`, pilih menu **Import**, lalu impor file dari folder `database` secara berurutan:
+    1. `schema.sql` (membuat database `db_banksampah` beserta lima tabel)
+    2. `seed.sql` (membuat akun petugas awal)
+
+   Langkah ini untuk database baru. Jika tabel sudah ada, tidak perlu diimpor ulang.
+6. Jalankan server:
+
+```powershell
+npm run dev
+```
+
+7. Buka `http://localhost:3000/api/health` di browser. Jika berhasil, muncul `{"status":"ok","database":"terhubung"}`.
+
 ## Akun Uji (database lokal)
 
 | Peran | Email | Password |
 | --- | --- | --- |
 | Petugas | petugas@banksampah.com | rahasia123 |
 | Warga | siti@banksampah.com | rahasia123 |
+
+Akun petugas dibuat oleh `seed.sql`. Akun `siti@banksampah.com` tidak termasuk di dalamnya, jadi pada database baru daftarkan dulu lewat menu **Daftar** di aplikasi dengan email dan password di atas.
