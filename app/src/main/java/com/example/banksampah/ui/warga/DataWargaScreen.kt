@@ -11,6 +11,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.ui.text.font.FontWeight
+import java.text.NumberFormat
+import java.util.Locale
 
 @Composable
 fun DataWargaScreen(
@@ -63,15 +67,41 @@ fun DataWargaScreen(
             LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 items(state.daftar, key = { it.id }) { item ->
                     ElevatedCard(modifier = Modifier.fillMaxWidth()) {
-                        Column(modifier = Modifier.padding(16.dp)) {
-                            Text(item.nama, style = MaterialTheme.typography.titleMedium)
-                            Text(item.email)
-                            item.noTelepon?.let { Text(it) }
-                            item.alamat?.let { Text(it) }
-                            Text("Saldo: ${item.saldoPoin} poin")
-                            Row {
-                                TextButton(onClick = { viewModel.bukaUbah(item) }) { Text("Ubah") }
-                                TextButton(onClick = { viewModel.mintaHapus(item) }) { Text("Hapus") }
+                        Row(modifier = Modifier.padding(16.dp)) {
+                            Surface(
+                                color = MaterialTheme.colorScheme.primaryContainer,
+                                shape = CircleShape,
+                                modifier = Modifier.size(48.dp)
+                            ) {
+                                Box(contentAlignment = Alignment.Center) {
+                                    Text(
+                                        item.nama.take(1).uppercase(),
+                                        style = MaterialTheme.typography.titleLarge
+                                    )
+                                }
+                            }
+                            Spacer(Modifier.width(12.dp))
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text(
+                                    item.nama.replaceFirstChar { it.uppercase() },
+                                    style = MaterialTheme.typography.titleMedium
+                                )
+                                Text(item.email, style = MaterialTheme.typography.bodySmall)
+                                if (!item.noTelepon.isNullOrBlank()) {
+                                    Text("📞 ${item.noTelepon}", style = MaterialTheme.typography.bodySmall)
+                                }
+                                if (!item.alamat.isNullOrBlank()) {
+                                    Text("📍 ${item.alamat}", style = MaterialTheme.typography.bodySmall)
+                                }
+                                Text(
+                                    "${formatPoin(item.saldoPoin)} poin",
+                                    color = MaterialTheme.colorScheme.primary,
+                                    fontWeight = FontWeight.Bold
+                                )
+                                Row {
+                                    TextButton(onClick = { viewModel.bukaUbah(item) }) { Text("Ubah") }
+                                    TextButton(onClick = { viewModel.mintaHapus(item) }) { Text("Hapus") }
+                                }
                             }
                         }
                     }
@@ -141,3 +171,6 @@ fun DataWargaScreen(
         )
     }
 }
+
+private fun formatPoin(angka: Int): String =
+    NumberFormat.getNumberInstance(Locale.forLanguageTag("id-ID")).format(angka)
